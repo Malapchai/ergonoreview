@@ -1,0 +1,59 @@
+{
+  "slug": "branch-ergonomic-chair",
+  "brand": "Branch",
+  "model": "Ergonomic Chair",
+  "tier": "upper-mid",
+  "type": "office",
+  "specs": {
+    "seatHeightCm": { "min": 43.2, "max": 53.3 },
+    "seatDepthCm": { "min": 45.7, "max": 55.9, "adjustable": null },
+    "seatWidthCm": null,
+    "backrestHeightCm": null,
+    "armrests": null,
+    "lumbar": null,
+    "headrest": null,
+    "recline": { "maxDegrees": null, "tiltLock": null },
+    "seatMaterial": "foam",
+    "backMaterial": "mesh",
+    "maxWeightKg": 124.7,
+    "recommendedUserHeightCm": { "min": null, "max": null },
+    "warrantyYears": 7,
+    "certifications": ["Greenguard Gold (low VOC emissions)"]
+  },
+  "notes": {
+    "tiltRangeDegrees": 20,
+    "armrestHeightCm": "66.0–73.7 cm",
+    "overallHeightCm": "96.5–106.7 cm",
+    "assembledWeightKg": 15.9,
+    "headrest": "Optional add-on, sold separately (sold out on 2026-12-12)",
+    "returns": "30 days from delivery, like-new in original packaging, $40 return shipping fee per chair, no exchanges"
+  },
+  "measured": null,
+  "prices": [
+    { "store": "Branch", "amount": null, "currency": "USD", "checkedAt": "2026-12-12" }
+  ],
+  "affiliateLinks": [
+    { "program": "brand-direct", "store": "Branch", "url": "https://www.branchfurniture.com/products/ergonomic-chair", "addedAt": "2026-12-12", "status": "unchecked" }
+  ],
+  "images": [],
+  "sources": [
+    "https://www.branchfurniture.com/cdn/shop/files/specs-ergonomic-chair.pdf (official spec sheet)",
+    "https://www.branchfurniture.com/pages/returns-and-warranty (7-year warranty)",
+    "https://www.branchfurniture.com/pages/returns (return terms)"
+  ],
+  "todo": [
+    "specs.seatDepthCm.adjustable (spec sheet gives a range only)",
+    "specs.seatWidthCm",
+    "specs.backrestHeightCm",
+    "specs.armrests (type not stated in the spec sheet)",
+    "specs.lumbar",
+    "specs.recline.maxDegrees (spec sheet gives a 20° tilt range only)",
+    "specs.recommendedUserHeightCm",
+    "specs.maxWeightKg (spec sheet says 275 lb; a retailer listing reportedly says 265 lb)",
+    "prices[0].amount (Branch page blocked during research; tier assumes ~$499 from the market report)",
+    "affiliateLinks[0] (replace with a tracked affiliate link)",
+    "images (no own photos yet)",
+    "measured (not tested in person yet)"
+  ],
+  "lastVerified": "2026-12-12"
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Chair",
+  "type": "object",
+  "required": ["slug", "brand", "model", "tier", "type", "specs", "prices", "affiliateLinks", "sources", "todo", "lastVerified"],
+  "additionalProperties": false,
+  "$defs": {
+    "range": {
+      "type": "object",
+      "properties": {
+        "min": { "type": ["number", "null"] },
+        "max": { "type": ["number", "null"] }
+      },
+      "required": ["min", "max"]
+    },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  },
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "brand": { "type": "string" },
+    "model": { "type": "string" },
+    "tier": { "enum": ["premium", "upper-mid", "mid", "budget"] },
+    "type": { "enum": ["office", "gaming", "kneeling", "saddle", "stool"] },
+    "specs": {
+      "type": "object",
+      "properties": {
+        "seatHeightCm": { "$ref": "#/$defs/range" },
+        "seatDepthCm": {
+          "allOf": [{ "$ref": "#/$defs/range" }],
+          "properties": { "adjustable": { "type": ["boolean", "null"] } }
+        },
+        "seatWidthCm": { "type": ["number", "null"] },
+        "backrestHeightCm": { "type": ["number", "null"] },
+        "armrests": { "enum": ["none", "fixed", "1D", "2D", "3D", "4D", "5D", "6D", null] },
+        "lumbar": { "enum": ["none", "fixed", "adjustable-height", "adjustable-depth", "adjustable-height-depth", "dynamic", null] },
+        "headrest": { "type": ["boolean", "null"] },
+        "recline": {
+          "type": "object",
+          "properties": {
+            "maxDegrees": { "type": ["number", "null"] },
+            "tiltLock": { "type": ["boolean", "null"] }
+          }
+        },
+        "seatMaterial": { "enum": ["mesh", "foam", "fabric", "leather", "pu-leather", null] },
+        "backMaterial": { "enum": ["mesh", "foam", "fabric", "leather", "pu-leather", null] },
+        "maxWeightKg": { "type": ["number", "null"] },
+        "recommendedUserHeightCm": { "$ref": "#/$defs/range" },
+        "warrantyYears": { "type": ["number", "null"] },
+        "certifications": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "notes": {
+      "description": "Verified facts that have no spec field (adjustment travel, tilt range, return terms). Values must come from sources too.",
+      "type": "object",
+      "additionalProperties": { "type": ["string", "number"] }
+    },
+    "measured": {
+      "description": "Our own tape-measure results. null until we have tested the chair in person.",
+      "type": ["object", "null"],
+      "properties": {
+        "date": { "$ref": "#/$defs/date" },
+        "seatHeightCm": { "$ref": "#/$defs/range" },
+        "seatDepthCm": { "$ref": "#/$defs/range" },
+        "armrestHeightCm": { "$ref": "#/$defs/range" },
+        "notes": { "type": "string" }
+      }
+    },
+    "prices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["store", "amount", "currency", "checkedAt"],
+        "properties": {
+          "store": { "type": "string" },
+          "amount": { "type": ["number", "null"] },
+          "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "checkedAt": { "$ref": "#/$defs/date" }
+        }
+      }
+    },
+    "affiliateLinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["program", "url", "addedAt"],
+        "properties": {
+          "program": { "enum": ["amazon", "impact", "awin", "rakuten", "shareasale", "brand-direct", "other"] },
+          "store": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "addedAt": { "$ref": "#/$defs/date" },
+          "lastChecked": { "$ref": "#/$defs/date" },
+          "status": { "enum": ["ok", "broken", "out-of-stock", "unchecked"] }
+        }
+      }
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["src", "alt", "own"],
+        "properties": {
+          "src": { "type": "string" },
+          "alt": { "type": "string" },
+          "own": { "type": "boolean", "description": "true if we took the photo" }
+        }
+      }
+    },
+    "sources": { "type": "array", "items": { "type": "string" } },
+    "todo": { "type": "array", "items": { "type": "string" } },
+    "lastVerified": { "$ref": "#/$defs/date" }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "sihoo-m57",
+  "brand": "Sihoo",
+  "model": "M57",
+  "tier": "budget",
+  "type": "office",
+  "specs": {
+    "seatHeightCm": { "min": null, "max": null },
+    "seatDepthCm": { "min": null, "max": null, "adjustable": null },
+    "seatWidthCm": null,
+    "backrestHeightCm": null,
+    "armrests": "3D",
+    "lumbar": "adjustable-height-depth",
+    "headrest": true,
+    "recline": { "maxDegrees": 126, "tiltLock": true },
+    "seatMaterial": null,
+    "backMaterial": "mesh",
+    "maxWeightKg": 136.1,
+    "recommendedUserHeightCm": { "min": null, "max": null },
+    "warrantyYears": 3,
+    "certifications": ["EN 1335-1/-2:2018 (per EU section of the manual)", "SGS tested", "TÜV Rheinland LGA tested"]
+  },
+  "notes": {
+    "seatHeightTravelCm": 9,
+    "headrestTravelCm": 8,
+    "lumbarTravelCm": 5,
+    "reclinePositions": "110°, 116°, 126° (tilt lock, 3 positions) with tension knob",
+    "returns": "30-day returns (per Sihoo site navigation; terms not shown)"
+  },
+  "measured": null,
+  "prices": [
+    { "store": "Sihoo (official US store)", "amount": 239.99, "currency": "USD", "checkedAt": "2026-12-12" }
+  ],
+  "affiliateLinks": [
+    { "program": "brand-direct", "store": "Sihoo", "url": "https://sihoooffice.com/products/m57-ergonomic-chair", "addedAt": "2026-12-12", "status": "unchecked" }
+  ],
+  "images": [],
+  "sources": [
+    "https://cdn.shopify.com/s/files/1/0650/2062/5110/files/M57.pdf (official user manual)",
+    "https://www.sihoo.com/blogs/guide/are-mesh-chairs-better-for-your-back-discover-the-sihoo-m57-ergonomic-chair (back material, 300 lb max weight, price card)",
+    "https://www.sihoo.com/blogs/news/sihoo-m57-mesh-office-chair-the-ultimate-ergonomic-seating-solution (returns)"
+  ],
+  "todo": [
+    "specs.seatHeightCm (manual gives 9 cm travel only)",
+    "specs.seatDepthCm",
+    "specs.seatWidthCm",
+    "specs.backrestHeightCm",
+    "specs.seatMaterial (Sihoo sources conflict: mesh vs high-density foam)",
+    "specs.maxWeightKg (Sihoo guide says 300 lb; product listings reportedly say 330 lb)",
+    "specs.recommendedUserHeightCm",
+    "prices[0] (variant not stated: with/without headrest or footrest)",
+    "affiliateLinks[0] (maker URL may have moved to www.sihoo.com; replace with a tracked affiliate link)",
+    "images (no own photos yet)",
+    "measured (not tested in person yet)"
+  ],
+  "lastVerified": "2026-12-12"
+}

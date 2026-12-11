@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./components.css";
+
+/* Fonts come from next/font (layout.tsx); point the design-system families at them. */
+:root {
+  --font-serif: var(--nf-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--nf-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--nf-mono), ui-monospace, Menlo, monospace;
+}
+
+/* Tailwind theme mapped to design-system tokens. */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+}
+
+/* Dark theme follows the OS unless the page sets data-theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #121716; --surface-raised: #1a2120; --surface-sunken: #0d1110;
+    --ink: #eef1ef; --ink-secondary: #c2cac7; --ink-muted: #9aa5a1;
+    --line: #2c3533; --line-strong: #6b7773;
+    --brand: #4fb3a6; --brand-hover: #72c7bb; --brand-soft: #183532; --on-brand: #08201d; --brand-ink: #7fd0c4;
+    --accent-soft: #133a28; --accent-ink: #88ffc2;
+    --success: #6fcf97; --success-soft: #17301f; --danger: #ff8a75; --danger-soft: #3a1c17;
+    --warning: #f5c56a; --warning-soft: #33290f; --info: #8cbcf0; --info-soft: #172a3d;
+    --focus-ring: #8cb6ff; --score-high: #6fcf97; --score-mid: #f5c56a; --score-low: #ff8a75;
+    --tier-premium: #bba9f2; --tier-upper-mid: #7fd0c4; --tier-mid: #8cbcf0; --tier-budget: #f5c56a;
+    --shadow-card: 0 1px 2px rgba(0,0,0,0.4); --shadow-raised: 0 8px 24px rgba(0,0,0,0.5);
+  }
+}
+
+html { background: var(--surface); }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 28px;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Page scaffolding */
+.er-container { max-width: var(--width-page); margin: 0 auto; padding: 0 var(--space-6); }
+.er-main { flex: 1; padding: var(--space-8) 0 var(--space-16); }
+.er-stack > * + * { margin-top: var(--space-6); }
+
+/* Article typography (MDX bodies) */
+.er-prose { max-width: var(--width-prose); }
+.er-prose > * + * { margin-top: var(--space-6); }
+.er-prose h2 { font: 600 28px/36px var(--font-serif); margin-top: var(--space-10); }
+.er-prose h3 { font: 600 22px/30px var(--font-serif); margin-top: var(--space-8); }
+.er-prose p, .er-prose li { color: var(--ink); }
+.er-prose ul, .er-prose ol { padding-left: var(--space-6); }
+.er-prose ul { list-style: disc; }
+.er-prose ol { list-style: decimal; }
+.er-prose li + li { margin-top: var(--space-2); }
+.er-prose a:not(.er-btn) { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 3px; }
+.er-prose strong { font-weight: 600; }
+.er-prose .er-wide { max-width: none; }
+.er-prose table:not(.er-table) { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 22px; }
+.er-prose table:not(.er-table) th, .er-prose table:not(.er-table) td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); }
+
+.er-h1 { font: 600 36px/44px var(--font-serif); letter-spacing: -0.01em; margin: var(--space-4) 0 var(--space-4); }
+.er-display { font: 600 48px/56px var(--font-serif); letter-spacing: -0.01em; margin: 0; }
+.er-lead { font-size: 20px; line-height: 32px; color: var(--ink-secondary); max-width: var(--width-prose); }
+.er-h2 { font: 600 28px/36px var(--font-serif); margin: 0 0 var(--space-4); }
+.er-kicker { font: 700 12px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--brand-ink); }
+.er-grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.er-grid .er-card { max-width: none; }
+.er-section { margin-top: var(--space-12); }
+.er-status { display: inline-flex; gap: var(--space-2); align-items: center; }
+.er-panel { border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-raised); padding: var(--space-6); }
+.er-skip { position: absolute; left: -9999px; top: 0; }
+.er-skip:focus { left: var(--space-4); top: var(--space-4); z-index: 10; background: var(--surface-raised); padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm); outline: 2px solid var(--focus-ring); }
+
+@media (max-width: 640px) {
+  .er-h1 { font-size: 30px; line-height: 38px; }
+  .er-display { font-size: 36px; line-height: 44px; }
+  .er-container { padding: 0 var(--space-4); }
+}
+
+/* Mobile menu (the main nav hides below 640px) */
+.er-mobile-nav { display: none; margin-left: auto; position: relative; }
+.er-mobile-nav summary { list-style: none; }
+.er-mobile-nav summary::-webkit-details-marker { display: none; }
+.er-mobile-nav nav { position: absolute; right: 0; top: calc(100% + var(--space-2)); z-index: 20; display: grid; min-width: 220px; padding: var(--space-2); background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-raised); }
+.er-mobile-nav nav a { padding: var(--space-3); color: var(--ink); text-decoration: none; border-radius: var(--radius-sm); }
+.er-mobile-nav nav a:hover { background: var(--surface-sunken); }
+@media (max-width: 640px) { .er-mobile-nav { display: block; } }
